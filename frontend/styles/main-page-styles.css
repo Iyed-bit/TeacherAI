@@ -11,6 +11,7 @@ body{
   height: 100vh;
   font-family: Roboto;
   overflow-x: hidden;
+  cursor: url('../images/rsz_2rsz_2image.png'), pointer;
 } 
 ::-webkit-scrollbar {
   width: 10px;  
@@ -40,7 +41,7 @@ body{
   height: 90px;
 }
 .subtitle{
-  font-family: Roboto;
+  font-family: var(--font-family-title);
   font-size: 26px;
   margin-top: 30px;
   text-align: center;
@@ -54,7 +55,7 @@ body{
   align-items: center;
   width: 100%;
   margin-top: 40px;
-  margin-bottom: 80px;
+  margin-bottom: 30px;
 }
 .first-button-row, .second-button-row{
   display: flex;
@@ -109,6 +110,69 @@ button{
 .output-container{
   margin-top: 5px;
 }
+.conversation-history{
+  margin: 0 0 16px;
+  color: white;
+}
+.history-heading{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.history-heading h2{
+  margin: 0;
+  font-size: 18px;
+}
+.new-conversation-button{
+  width: auto;
+  padding: 8px 14px;
+  background-color: #347b73;
+}
+.new-conversation-button:hover{
+  background-color: #28665f;
+}
+.history-list{
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #8d8c65 #1f373d;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+.history-card{
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 4px;
+}
+.history-item{
+  width: auto;
+  min-width: 150px;
+  max-width: 240px;
+  padding: 8px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history-delete{
+  display: inline-flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  padding: 8px;
+  background-color: #713e3e;
+}
+.history-delete:hover{
+  background-color: #8c4646;
+}
+.history-item[aria-current="true"]{
+  box-shadow: inset 0 0 0 2px #d6d0a4;
+}
 .main-input::placeholder{
   color: white;
   font-weight: 500;
@@ -117,16 +181,48 @@ button{
   outline: none;
 }
 .main-output{
-  font-family: Eraser Dust;
-  font-size: 32px;
-  height: 500px;
+  font-family: "Kalam", "Comic Sans MS", cursive;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  box-sizing: border-box;
+  min-height: 500px;
   background-color: #1f373d;
   margin-top: 10px;
   color: white;
   padding: 20px;
-  max-width: 100%; 
+  width: 100%;
+  max-width: 100%;
   border-radius: 20px;
-  overflow-y: scroll;
+  overflow: visible;
+}
+.conversation-turn{
+  margin-bottom: 20px;
+}
+.chat-message{
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .28);
+}
+.chat-message + .chat-message{
+  margin-top: 12px;
+}
+.message-label{
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-family-base);
+  font-size: 15px;
+  font-weight: 700;
+}
+.message-content{
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-user .message-label{
+  color: #e8cf72;
+}
+.chat-assistant .message-label{
+  color: #83d6c3;
 }
 .send-button{
   background-color:#8D8C65 ;
@@ -145,13 +241,28 @@ button{
 .main-input, .send-button, .calculator-button{
   opacity: 1;
 }
-.container {
+.main-output .chat-pending .message-content{
+  color: #b7c8c8;
+  font-style: italic;
+}
+.main-output .chat-error .message-content{
+  color: #ffaaa1;
+}
+#cal {
   opacity: 0;
-  transition: opacity 0.5s ease;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .5s ease, visibility 0s linear .5s;
 }
 
-.transform-visible{
+#cal.transform-visible{
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .5s ease;
+}
+body:not(.light-mode) #cal.transform-visible{
+  outline: 2px solid #d6d0a4;
 }
 .main-title a{
   text-decoration: none;
@@ -180,6 +291,24 @@ body.light-mode{
 .light-mode .main-input{
   background-color: #f7f3e8;
   color: #1f373d;
+}
+.light-mode .chat-message{
+  border-bottom-color: rgba(31, 55, 61, .28);
+}
+.light-mode .chat-user .message-label{
+  color: #8a6413;
+}
+.light-mode .chat-assistant .message-label{
+  color: #176957;
+}
+.light-mode .history-list{
+  scrollbar-color: #8d8c65 #e5dfd1;
+}
+.light-mode .history-heading h2{
+  color: #1f373d;
+}
+.light-mode .history-delete{
+  background-color: #9c5e5e;
 }
 
 .light-mode .main-input::placeholder{

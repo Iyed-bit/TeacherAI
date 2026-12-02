@@ -62,7 +62,7 @@ header h1 {
   object-fit: contain;
 }
 
-#toggleDark{
+body #toggleDark{
       top: 18px;
       right: 18px;
       transform: none;
@@ -109,6 +109,7 @@ header h1{
     display: inline-block;
     margin-right: 20px;
     font-weight: 500;
+    font-family: var(--font-family-title);
 }
 
 .clock{
