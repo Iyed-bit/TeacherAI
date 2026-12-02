@@ -1,7 +1,7 @@
 # TeacherAI
 
-TeacherAI is organized into a static frontend, an Express API, and a standalone
-archived login app:
+TeacherAI is a private, local-first workspace organized into a static frontend,
+an Express API, and a standalone archived login app:
 
 - `frontend/` contains the HTML entry pages, shared scripts, styles, and assets.
 - `backend/` contains the API app, routes, controllers, middleware, and services.
@@ -9,11 +9,29 @@ archived login app:
 
 ## Run locally
 
-1. In `backend/`, run `npm install`.
-2. Copy `backend/.env.example` to `backend/.env` and add your OpenAI API key if you want to use chat.
-3. Start the API with `npm run dev` from `backend/` (or `npm start`).
-4. In a second terminal, start the frontend with `npm run dev` from `frontend/` (or `npm start`).
-5. Open `http://127.0.0.1:5500` in your browser and choose **Get Started**.
+1. In `frontend/`, run `npm install` to install the locally served icon styles.
+2. In `backend/`, run `npm install`.
+3. Install Ollama locally and download the model configured in `backend/.env.example`
+   (default: `llama3.2:latest`). Copy `backend/.env.example` to `backend/.env`.
+4. Start the API with `npm run dev` from `backend/` (or `npm start`).
+5. In a second terminal, start the frontend with `npm run dev` from `frontend/` (or `npm start`).
+6. Open `http://127.0.0.1:5500` in your browser and choose **Get Started**.
+
+## Local and private data
+
+The app is intended to run on your computer. Conversation history, lesson
+summaries, uploaded PDFs, drafts, flashcards, and time-tracker data are stored
+in the browser on that computer (IndexedDB or local storage); they are not
+uploaded to TeacherAI's backend. Chat and summarization use the local Ollama
+service by default. To keep AI requests local, leave `AI_PROVIDER=ollama` and
+do not configure an external AI provider. Setting `AI_PROVIDER=openai` is
+optional and sends prompts to OpenAI for processing.
+
+Icon styles are served from the local `frontend/node_modules` installation and
+fonts use system fallbacks, so the interface does not need public font or icon
+CDNs. The app does not run analytics. Browser storage is specific to the
+browser profile and computer; clear-site-data or removing the browser profile
+will remove it.
 
 ## Landing pages
 
@@ -38,7 +56,7 @@ Completed quizzes can be saved as flashcards and revisited at
 
 Local HTTP development origins such as `localhost:5501` are allowed by the
 backend. Set `FRONTEND_ORIGINS` in `backend/.env` for a non-local frontend
-origin. Chat supports local Ollama (`AI_PROVIDER=ollama`) or OpenAI
+origin. Chat supports local Ollama (`AI_PROVIDER=ollama`, the default) or OpenAI
 (`AI_PROVIDER=openai` with `OPENAI_API_KEY`). Ollama uses the installed
 `llama3.2:latest` model by default and does not require OpenAI API credits.
 The old login app is archived and is not connected to this API yet.
