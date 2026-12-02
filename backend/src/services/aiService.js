@@ -100,7 +100,7 @@ async function generateOpenAiResponse(content) {
 }
 
 async function generateResponse(content) {
-  const provider = (process.env.AI_PROVIDER || "openai").trim().toLowerCase();
+  const provider = (process.env.AI_PROVIDER || "ollama").trim().toLowerCase();
   if (provider === "ollama") {
     return generateOllamaResponse(content);
   }
