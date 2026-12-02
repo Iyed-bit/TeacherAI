@@ -25,7 +25,7 @@
 
     if (toggle) {
       toggle.classList.toggle("bi-brightness-high-fill", !isLight);
-      toggle.classList.toggle("bi-moon", isLight);
+      toggle.classList.toggle("bi-moon-fill", isLight);
       toggle.setAttribute("role", "button");
       toggle.setAttribute("tabindex", "0");
       toggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");

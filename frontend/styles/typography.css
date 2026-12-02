@@ -1,7 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap");
-
 :root {
-  --font-family-base: "Roboto", "Segoe UI", Arial, sans-serif;
+  --font-family-base: "Segoe UI", Arial, sans-serif;
+  --font-family-title: "Roboto", "Segoe UI", Arial, sans-serif;
   --font-size-small: 0.875rem;
   --font-size-base: 1rem;
   --font-size-large: 1.125rem;
