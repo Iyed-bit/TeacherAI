@@ -2,10 +2,17 @@
   color-scheme: dark;
   --study-ink: #1f373d;
   --study-board: #435152;
-  --study-card: #f7f3e8;
+  --study-card: #a7b5af;
   --study-paper: #f7f3e8;
   --study-olive: #8d8c65;
   --study-gold: #e4c66b;
+  --study-title-prefix: #b7d0c4;
+  --study-flashcard-bg: linear-gradient(135deg, #32494d, #3d5558);
+  --study-flashcard-revealed-bg: linear-gradient(135deg, #3b5550, #4a645c);
+  --study-flashcard-text: #f7f3e8;
+  --study-flashcard-context: #d2ddd7;
+  --study-flashcard-label: #e4c66b;
+  --study-flashcard-border: rgb(255 255 255 / 28%);
 }
 
 * {
@@ -87,6 +94,10 @@ button {
 
 .flashcards-header h1 span {
   color: var(--study-gold);
+}
+
+.flashcards-header h1 .title-prefix {
+  color: var(--study-title-prefix);
 }
 
 .intro {
@@ -287,12 +298,10 @@ button {
   justify-content: center;
   padding: 28px;
   overflow-y: auto;
-  border: 1px solid #d5d3c7;
+  border: 1px solid var(--study-flashcard-border);
   border-radius: 17px;
-  background:
-    linear-gradient(135deg, rgb(247 243 232 / 90%), rgb(245 241 227 / 96%)),
-    var(--study-paper);
-  color: var(--study-ink);
+  background: var(--study-flashcard-bg);
+  color: var(--study-flashcard-text);
   cursor: pointer;
   text-align: center;
   transition: background .2s, transform .2s;
@@ -303,11 +312,11 @@ button {
 }
 
 .flashcard.is-revealed {
-  background: linear-gradient(135deg, #e8ebdd, #f8f5e9);
+  background: var(--study-flashcard-revealed-bg);
 }
 
 .card-side-label {
-  color: #666640;
+  color: var(--study-flashcard-label);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -324,14 +333,14 @@ button {
 .flashcard-context {
   max-width: 500px;
   margin-top: 12px;
-  color: #5d6863;
+  color: var(--study-flashcard-context);
   font-size: 13px;
   line-height: 1.5;
 }
 
 .flip-hint {
   margin-top: 20px;
-  color: #62664a;
+  color: var(--study-flashcard-label);
   font-size: 11px;
 }
 
@@ -421,7 +430,15 @@ button {
 }
 
 body.light-mode {
+  --study-card: #f7f3e8;
   --study-gold: #665000;
+  --study-title-prefix: #1f373d;
+  --study-flashcard-bg: linear-gradient(135deg, #f7f3e8, #f1eddf);
+  --study-flashcard-revealed-bg: linear-gradient(135deg, #e8ebdd, #f8f5e9);
+  --study-flashcard-text: #1f373d;
+  --study-flashcard-context: #5d6863;
+  --study-flashcard-label: #666640;
+  --study-flashcard-border: #d5d3c7;
   color-scheme: light;
   background:
     radial-gradient(ellipse at 50% 0, rgb(141 140 101 / 12%), transparent 50%),
