@@ -1,8 +1,16 @@
+function isCalculatorOpen() {
+  return document.getElementById("cal")?.classList.contains("transform-visible") === true;
+}
+
 function getCalculatorInput() {
   return document.querySelector(".main-input, .result-paragraph");
 }
 
 function insertCalculatorText(text) {
+  if (!isCalculatorOpen()) {
+    return;
+  }
+
   const input = getCalculatorInput();
   if (!input) {
     return;
@@ -23,6 +31,10 @@ function concatenate(character) {
 }
 
 function clearResult() {
+  if (!isCalculatorOpen()) {
+    return;
+  }
+
   const input = getCalculatorInput();
   if (!input) {
     return;
@@ -36,6 +48,9 @@ function clearResult() {
 
 document.querySelectorAll("[data-calculator-insert]").forEach((button) => {
   button.addEventListener("click", () => {
+    if (!isCalculatorOpen()) {
+      return;
+    }
     insertCalculatorText(button.dataset.calculatorInsert);
   });
 });
